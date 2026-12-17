@@ -244,9 +244,9 @@ extern "C" {
 
 /* ========================= 底盘任务周期与输入映射 ========================= */
 #define CHASSIS_TASK_INIT_TIME            500                // 底盘任务启动延时，单位 ms
-#define CHASSIS_CONTROL_TIME_MS           1                  // 底盘控制周期，单位 ms
-#define CHASSIS_CONTROL_TIME              0.001f             // 底盘控制周期，单位 s
-#define CHASSIS_CONTROL_FREQUENCE         1000.0f            // 底盘控制频率，单位 Hz
+#define CHASSIS_CONTROL_TIME_MS           5                  // 底盘控制周期，单位 ms
+#define CHASSIS_CONTROL_TIME              0.005f             // 底盘控制周期，单位 s
+#define CHASSIS_CONTROL_FREQUENCE         200.0f             // 底盘控制频率，单位 Hz
 
 #define CHASSIS_X_CHANNEL                 1                  // 底盘 x 方向遥控通道
 #define CHASSIS_Y_CHANNEL                 0                  // 底盘 y 方向遥控通道

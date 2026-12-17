@@ -9,7 +9,7 @@
 #define GIMBAL_YAW_MIT_INDEX        1U
 
 #define CAN_CHASSIS_ALL_ID          0x200U
-#define CAN_CHASSIS_STEER_ID        0x1FFU
+#define CAN_CHASSIS_STEER_ID        0x1FEU
 #define CAN_M1_3508_ID              0x201U
 #define CAN_M2_3508_ID              0x202U
 #define CAN_M3_3508_ID              0x203U

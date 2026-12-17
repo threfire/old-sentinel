@@ -9,6 +9,7 @@
 #include "pm01_api.h"
 #include "wattmeter_api.h"
 #include "chassis_task.h"
+#include "odom.h"
 
 __IO CAN_t can = {0};
 __IO CAN_ErrorStatus can_error_status = CAN_ERROR_NONE;
@@ -441,17 +442,28 @@ uint8_t fdcan3_receive(hcan_t *hfdcan, uint16_t *rec_id, uint8_t *buf)
 
 void fdcan1_rx_callback(void)
 {
-	len1 = fdcan1_receive(&hfdcan1, &rec_id1, rx_data1);  // 获取实际数据长度
-	chassis_odometer_can_rx(rec_id1, rx_data1, len1);
-
+	do
+	{
+		len1 = fdcan1_receive(&hfdcan1, &rec_id1, rx_data1);
+		odom_can_rx(rec_id1, rx_data1, len1, HAL_GetTick());
+	}
+	while (HAL_FDCAN_GetRxFifoFillLevel(&hfdcan1, FDCAN_RX_FIFO0) > 0U);
 }
 void fdcan2_rx_callback(void)
 {
-	len2 = fdcan2_receive(&hfdcan2, &rec_id2, rx_data2);
+	do
+	{
+		len2 = fdcan2_receive(&hfdcan2, &rec_id2, rx_data2);
+	}
+	while (HAL_FDCAN_GetRxFifoFillLevel(&hfdcan2, FDCAN_RX_FIFO1) > 0U);
 }
 void fdcan3_rx_callback(void)
 {
-	len3 = fdcan3_receive(&hfdcan3, &rec_id3, rx_data3);
+	do
+	{
+		len3 = fdcan3_receive(&hfdcan3, &rec_id3, rx_data3);
+	}
+	while (HAL_FDCAN_GetRxFifoFillLevel(&hfdcan3, FDCAN_RX_FIFO0) > 0U);
 }
 
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)

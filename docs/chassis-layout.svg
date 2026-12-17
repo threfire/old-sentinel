@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+  <title id="title">四舵轮底盘俯视架构图</title>
+  <desc id="desc">车头朝上为正 x，车体左侧为正 y。左前行走电机 0x201、舵向电机 0x205；左后为 0x202、0x206；右后为 0x203、0x207；右前为 0x204、0x208。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1673b1"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17324a; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .label { font-size: 23px; font-weight: 700; }
+      .detail { font-size: 18px; }
+      .note { font-size: 17px; fill: #52677a; }
+      .wheel { fill: #2a4255; stroke: #122c3e; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="900" height="650" fill="#f5f9fc"/>
+  <text x="450" y="48" text-anchor="middle" class="heading">四舵轮底盘架构 · 俯视图</text>
+  <line x1="450" y1="154" x2="450" y2="94" stroke="#1673b1" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="476" y="114" class="label">车头 / 前进 +x</text>
+  <line x1="443" y1="335" x2="378" y2="335" stroke="#1673b1" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="390" y="315" class="detail">+y（车体左）</text>
+  <rect x="305" y="161" width="290" height="360" rx="28" fill="#e0ecf4" stroke="#57809c" stroke-width="4"/>
+  <line x1="450" y1="175" x2="450" y2="505" stroke="#a7bfce" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="450" y="358" text-anchor="middle" class="label">底盘中心</text>
+  <rect class="wheel" x="274" y="194" width="42" height="92" rx="9"/>
+  <rect class="wheel" x="584" y="194" width="42" height="92" rx="9"/>
+  <rect class="wheel" x="274" y="396" width="42" height="92" rx="9"/>
+  <rect class="wheel" x="584" y="396" width="42" height="92" rx="9"/>
+  <text x="58" y="218" class="label">左前 LF · 序号 0</text>
+  <text x="58" y="248" class="detail">行走 3508：0x201</text>
+  <text x="58" y="277" class="detail">舵向 6020：0x205</text>
+  <text x="646" y="218" class="label">右前 RF · 序号 3</text>
+  <text x="646" y="248" class="detail">行走 3508：0x204</text>
+  <text x="646" y="277" class="detail">舵向 6020：0x208</text>
+  <text x="58" y="420" class="label">左后 LB · 序号 1</text>
+  <text x="58" y="450" class="detail">行走 3508：0x202</text>
+  <text x="58" y="479" class="detail">舵向 6020：0x206</text>
+  <text x="646" y="420" class="label">右后 RB · 序号 2</text>
+  <text x="646" y="450" class="detail">行走 3508：0x203</text>
+  <text x="646" y="479" class="detail">舵向 6020：0x207</text>
+  <text x="450" y="571" text-anchor="middle" class="note">舵向零位：四个车轮的滚动方向均与 +x 平行</text>
+  <text x="450" y="600" text-anchor="middle" class="note">按代码中的轮组顺序与 CAN ID 映射绘制；实际装车方向需与实物核对</text>
+</svg>

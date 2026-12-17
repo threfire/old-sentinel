@@ -58,21 +58,6 @@ typedef struct
 
 typedef struct
 {
-    float x_mm;
-    float y_mm;
-    float yaw_deg;
-    float gyro_dps;
-    float vx_mps;
-    float vy_mps;
-    uint16_t can_id;
-    uint8_t data_len;
-    uint8_t valid;
-    uint32_t last_update_tick;
-    uint8_t raw[28];
-} chassis_odometer_t;
-
-typedef struct
-{
     const RC_ctrl_t *chassis_RC;
     const gimbal_motor_t *chassis_yaw_motor;
 
@@ -88,7 +73,6 @@ typedef struct
     pid_type_def steer_angle_pid[CHASSIS_MODULE_NUM];
     pid_type_def steer_speed_pid[CHASSIS_MODULE_NUM];
     wheel_angle_offset_t wheel_angle_offset;
-    chassis_odometer_t odometer;
 
     float model_3508_out[CHASSIS_MODULE_NUM];
     float model_accel[CHASSIS_MODULE_NUM];
@@ -203,7 +187,6 @@ void chassis_control_loop(chassis_move_t *chassis_move_control_loop);
   */
 void chassis_send_cmd(chassis_move_t *chassis_move_send);
 
-void chassis_odometer_can_rx(uint16_t can_id, const uint8_t *data, uint8_t len);
 
 extern chassis_move_t chassis_move;
 extern float yaw_set;
