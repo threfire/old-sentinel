@@ -10,14 +10,14 @@
       <TargetName>CtrlBoard-H7_WS1812</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>5060528::V5.06 update 5 (build 528)::ARMCC</pCCUsed>
+      <pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARMCC</pCCUsed>
       <uAC6>0</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>STM32H723VGTx</Device>
           <Vendor>STMicroelectronics</Vendor>
-          <PackID>Keil.STM32H7xx_DFP.4.0.0</PackID>
-          <PackURL>https://www.keil.com/pack/</PackURL>
+          <PackID>Keil.STM32H7xx_DFP.2.7.0</PackID>
+          <PackURL>http://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x20000000-0x2001FFFF) IRAM2(0x24000000-0x2404FFFF) IROM(0x8000000-0x80FFFFF) CLOCK(12000000) FPU3(DFPU) CPUTYPE("Cortex-M7") ELITTLE TZ</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
@@ -186,7 +186,6 @@
             <RvdsVP>3</RvdsVP>
             <RvdsMve>0</RvdsMve>
             <RvdsCdeCp>0</RvdsCdeCp>
-            <nBranchProt>0</nBranchProt>
             <hadIRAM2>1</hadIRAM2>
             <hadIROM2>0</hadIROM2>
             <StupSel>8</StupSel>
@@ -340,7 +339,7 @@
               <MiscControls>--wchar32 --enum_is_int</MiscControls>
               <Define>USE_HAL_DRIVER,STM32H723xx,USE_PWR_LDO_SUPPLY</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Drivers/CMSIS/RTOS2/Include;../User/APP;../User/APP_Support;../User/APP_Support/common;../User/APP_Support/gimbal;../User/APP_Support/chassis;../User/APP_Support/shoot;../User/APP_Support/power_control;../User/BSP;../User/Devices;../User/Algorithm;../User/Algorithm/Include;../User/Communication/core;../User/Communication/channel/gimbal;../User/Communication/channel/camera;../User/Communication/channel/time_sync;../User/Communication/example/device;../User/Communication/example/shared;../USB_DEVICE/App;../USB_DEVICE/Target;../Middlewares/ST/STM32_USB_Device_Library/Core/Inc;../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Drivers/CMSIS/RTOS2/Include;../User/APP;../User/APP_Support;../User/APP_Support/common;../User/APP_Support/gimbal;../User/APP_Support/chassis;../User/APP_Support/shoot;../User/APP_Support/power_control;../User/BSP;../User/Devices;../User/Algorithm;../User/Algorithm/Include;../User/Algorithm/cmsis_dsp/Include;../User/Communication/core;../User/Communication/channel/gimbal;../User/Communication/channel/camera;../User/Communication/channel/time_sync;../User/Communication/example/device;../User/Communication/example/shared;../USB_DEVICE/App;../USB_DEVICE/Target;../Middlewares/ST/STM32_USB_Device_Library/Core/Inc;../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1601,6 +1600,51 @@
               <FileType>1</FileType>
               <FilePath>..\User\Devices\hwt_imu.c</FilePath>
             </File>
+            <File>
+              <FileName>imu_interface.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Devices\imu_interface.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu_interface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Devices\imu_interface.h</FilePath>
+            </File>
+            <File>
+              <FileName>bmi088_imu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Devices\bmi088_imu.c</FilePath>
+            </File>
+            <File>
+              <FileName>bmi088_imu.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Devices\bmi088_imu.h</FilePath>
+            </File>
+            <File>
+              <FileName>BMI088driver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Devices\BMI088driver.c</FilePath>
+            </File>
+            <File>
+              <FileName>BMI088driver.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Devices\BMI088driver.h</FilePath>
+            </File>
+            <File>
+              <FileName>BMI088Middleware.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Devices\BMI088Middleware.c</FilePath>
+            </File>
+            <File>
+              <FileName>BMI088Middleware.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Devices\BMI088Middleware.h</FilePath>
+            </File>
+            <File>
+              <FileName>BMI088reg.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Devices\BMI088reg.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1655,6 +1699,71 @@
               <FileName>user_lib.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\User\Algorithm\user_lib.h</FilePath>
+            </File>
+            <File>
+              <FileName>kalman_filter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\kalman_filter.c</FilePath>
+            </File>
+            <File>
+              <FileName>kalman_filter.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Algorithm\kalman_filter.h</FilePath>
+            </File>
+            <File>
+              <FileName>QuaternionEKF.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\QuaternionEKF.c</FilePath>
+            </File>
+            <File>
+              <FileName>QuaternionEKF.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Algorithm\QuaternionEKF.h</FilePath>
+            </File>
+            <File>
+              <FileName>arm_math.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Include\arm_math.h</FilePath>
+            </File>
+            <File>
+              <FileName>arm_common_tables.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Include\arm_common_tables.h</FilePath>
+            </File>
+            <File>
+              <FileName>arm_const_structs.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Include\arm_const_structs.h</FilePath>
+            </File>
+            <File>
+              <FileName>arm_mat_init_f32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Source\MatrixFunctions\arm_mat_init_f32.c</FilePath>
+            </File>
+            <File>
+              <FileName>arm_mat_add_f32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Source\MatrixFunctions\arm_mat_add_f32.c</FilePath>
+            </File>
+            <File>
+              <FileName>arm_mat_sub_f32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Source\MatrixFunctions\arm_mat_sub_f32.c</FilePath>
+            </File>
+            <File>
+              <FileName>arm_mat_mult_f32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Source\MatrixFunctions\arm_mat_mult_f32.c</FilePath>
+            </File>
+            <File>
+              <FileName>arm_mat_trans_f32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Source\MatrixFunctions\arm_mat_trans_f32.c</FilePath>
+            </File>
+            <File>
+              <FileName>arm_mat_inverse_f32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Algorithm\cmsis_dsp\Source\MatrixFunctions\arm_mat_inverse_f32.c</FilePath>
             </File>
           </Files>
         </Group>

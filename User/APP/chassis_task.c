@@ -7,6 +7,8 @@
 #include "FreeRTOS.h"
 #include "cmsis_os.h"
 #include "task.h"
+#include "bmi088_imu.h"
+#include "imu_interface.h"
 
 #if INCLUDE_uxTaskGetStackHighWaterMark
 uint32_t chassis_high_water;
@@ -21,10 +23,16 @@ chassis_move_t chassis_move;
 void chassis_task(void *pvParameters)
 {
 	vTaskDelay(CHASSIS_TASK_INIT_TIME);
+	#if (IMU_DATA_SOURCE == IMU_SOURCE_BMI088)
+	(void)bmi088_imu_init();
+	#endif
 	chassis_init(&chassis_move);
 
 	while (1)
 	{
+		#if (IMU_DATA_SOURCE == IMU_SOURCE_BMI088)
+		if (bmi088_initialized != 0U) bmi088_imu_update();
+		#endif
 		chassis_set_mode(&chassis_move);
 		chassis_mode_change_control_transit(&chassis_move);
 		chassis_feedback_update(&chassis_move);
