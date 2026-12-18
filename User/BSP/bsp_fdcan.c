@@ -269,6 +269,7 @@ void Motor_MIT_MODE(FDCAN_HandleTypeDef *hcan, uint16_t id)
 **/
 uint8_t can1_cnt = 0;
 uint8_t can2_cnt = 0;
+uint8_t can3_cnt = 0;
 uint32_t rx1free_level;
 uint8_t fdcan1_receive(hcan_t *hfdcan, uint16_t *rec_id, uint8_t *buf)
 {	
@@ -288,27 +289,10 @@ uint8_t fdcan1_receive(hcan_t *hfdcan, uint16_t *rec_id, uint8_t *buf)
 
 		switch (pRxHeader.Identifier)
 		{
-			case DM_BIG_YAW_MASTER_ID:
-			{
-				int8_t motor_index = get_mit_motor_index(pRxHeader.Identifier);
-				if(motor_index < 0 || len != 8U)
-				{
-					return len;
-				}
-
-				can1_cnt = (uint8_t)motor_index;
-				motor_feedback_update_mit(can1_cnt, buf, fdb_time);
-				detect_hook(YAW_GIMBAL_MOTOR_TOE);
-				break;
-			}
 			case CAN_M1_3508_ID:
 			case CAN_M2_3508_ID:
-			case CAN_M3_3508_ID:
-			case CAN_M4_3508_ID:
 			case CAN_M1_6020_ID:
 			case CAN_M2_6020_ID:
-			case CAN_M3_6020_ID:
-			case CAN_M4_6020_ID:
 			{
 				uint8_t motor_index = (uint8_t)(pRxHeader.Identifier - CAN_M1_3508_ID);
 				if (len != 8U)
@@ -365,7 +349,7 @@ uint8_t fdcan2_receive(hcan_t *hfdcan, uint16_t *rec_id, uint8_t *buf)
 
 		switch (pRxHeader.Identifier)
 		{
-			case DM_STRUM_MASTER_ID:
+			case DM_BIG_YAW_MASTER_ID:
 			{
 				int8_t motor_index = get_mit_motor_index(pRxHeader.Identifier);
 				if(motor_index < 0 || len != 8U)
@@ -375,28 +359,23 @@ uint8_t fdcan2_receive(hcan_t *hfdcan, uint16_t *rec_id, uint8_t *buf)
 
 				can2_cnt = (uint8_t)motor_index;
 				motor_feedback_update_mit(can2_cnt, buf, fdb_time);
-				detect_hook(PLUCK_MOTOR_TOE);
+				detect_hook(YAW_GIMBAL_MOTOR_TOE);
 				break;
 			}
-			case CAN_SMALL_YAW_ID:
+			case CAN_M3_3508_ID:
+			case CAN_M4_3508_ID:
+			case CAN_M3_6020_ID:
+			case CAN_M4_6020_ID:
 			{
+				uint8_t motor_index = (uint8_t)(pRxHeader.Identifier - CAN_M1_3508_ID);
 				if (len != 8U)
 				{
 					break;
 				}
-				motor_feedback_update_dji(&DJI_MOTOR_MEASURE[GIMBAL_SMALL_YAW_DJI_INDEX], buf, fdb_time);
+				motor_feedback_update_dji(&CHASSIS_MOTOR_MEASURE[motor_index], buf, fdb_time);
+				detect_hook((uint8_t)(CHASSIS_MOTOR1_TOE + motor_index));
 				break;
 			}
-            case CAN_PITCH_6020_ID:
-            {
-                if (len != 8U)
-                {
-                    break;
-                }
-                motor_feedback_update_dji(&DJI_MOTOR_MEASURE[GIMBAL_PITCH_DJI_INDEX], buf, fdb_time);
-                detect_hook(PITCH_GIMBAL_MOTOR_TOE);
-                break;
-            }
 			default:
 			{
 				break;
@@ -414,6 +393,7 @@ uint8_t fdcan3_receive(hcan_t *hfdcan, uint16_t *rec_id, uint8_t *buf)
 
 	if(HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &pRxHeader, buf) == HAL_OK)
 	{
+		uint32_t fdb_time = HAL_GetTick();
 		*rec_id = (uint16_t)pRxHeader.Identifier;
 
 		len = fdcan_dlc_to_len(pRxHeader.DataLength);
@@ -421,18 +401,44 @@ uint8_t fdcan3_receive(hcan_t *hfdcan, uint16_t *rec_id, uint8_t *buf)
 			len = 8;
 		}
 
-		if (pRxHeader.Identifier == CAN_FRIC1_ID ||
-			pRxHeader.Identifier == CAN_FRIC2_ID)
+		switch (pRxHeader.Identifier)
 		{
-			int8_t motor_index = get_dji_motor_index(pRxHeader.Identifier);
-			if (motor_index >= 0)
+			case DM_STRUM_MASTER_ID:
 			{
-				if (len == 8U)
+				int8_t motor_index = get_mit_motor_index(pRxHeader.Identifier);
+				if (motor_index < 0 || len != 8U)
 				{
-					motor_feedback_update_dji(&DJI_MOTOR_MEASURE[motor_index], buf, HAL_GetTick());
+					return len;
+				}
+				can3_cnt = (uint8_t)motor_index;
+				motor_feedback_update_mit(can3_cnt, buf, fdb_time);
+				detect_hook(PLUCK_MOTOR_TOE);
+				break;
+			}
+			case CAN_SMALL_YAW_ID:
+			case CAN_PITCH_6020_ID:
+			case CAN_FRIC1_ID:
+			case CAN_FRIC2_ID:
+			{
+				int8_t motor_index = get_dji_motor_index(pRxHeader.Identifier);
+				if (motor_index < 0 || len != 8U)
+				{
+					break;
+				}
+				motor_feedback_update_dji(&DJI_MOTOR_MEASURE[motor_index], buf, fdb_time);
+				if (pRxHeader.Identifier == CAN_PITCH_6020_ID)
+				{
+					detect_hook(PITCH_GIMBAL_MOTOR_TOE);
+				}
+				else if (pRxHeader.Identifier == CAN_FRIC1_ID ||
+						 pRxHeader.Identifier == CAN_FRIC2_ID)
+				{
 					detect_hook((uint8_t)(FRIC1_MOTOR_TOE + motor_index));
 				}
+				break;
 			}
+			default:
+				break;
 		}
 
 		return len;
@@ -538,52 +544,40 @@ float _KP, float _KD, float _torq)
 	canx_send_data(hcan, id , MOTOR_Data, 8);
  }
 
-void CAN_cmd_CHAS_3508(int16_t motor1, int16_t motor2, int16_t motor3, int16_t motor4)
+/* 保留 DJI 分组帧的原始槽位，另一条总线上的电机槽位置零。 */
+static void chassis_send_current_group(uint16_t command_id,
+                                       int16_t motor1, int16_t motor2,
+                                       int16_t motor3, int16_t motor4)
 {
-	uint8_t data[8];
+	uint8_t can1_data[8] = {0};
+	uint8_t can2_data[8] = {0};
 
-	data[0] = (uint8_t)((uint16_t)motor1 >> 8);
-	data[1] = (uint8_t)motor1;
-	data[2] = (uint8_t)((uint16_t)motor2 >> 8);
-	data[3] = (uint8_t)motor2;
-	data[4] = (uint8_t)((uint16_t)motor3 >> 8);
-	data[5] = (uint8_t)motor3;
-	data[6] = (uint8_t)((uint16_t)motor4 >> 8);
-	data[7] = (uint8_t)motor4;
+	can1_data[0] = (uint8_t)((uint16_t)motor1 >> 8);
+	can1_data[1] = (uint8_t)motor1;
+	can1_data[2] = (uint8_t)((uint16_t)motor2 >> 8);
+	can1_data[3] = (uint8_t)motor2;
+	can2_data[4] = (uint8_t)((uint16_t)motor3 >> 8);
+	can2_data[5] = (uint8_t)motor3;
+	can2_data[6] = (uint8_t)((uint16_t)motor4 >> 8);
+	can2_data[7] = (uint8_t)motor4;
 
-	canx_send_data(&hfdcan1, CAN_CHASSIS_ALL_ID, data, 8U);
+	canx_send_data(&hfdcan1, command_id, can1_data, 8U);
+	canx_send_data(&hfdcan2, command_id, can2_data, 8U);
 }
 
+void CAN_cmd_CHAS_3508(int16_t motor1, int16_t motor2, int16_t motor3, int16_t motor4)
+{
+	CAN_cmd_CHASSIS_ALL(motor1, motor2, motor3, motor4);
+}
 
 void CAN_cmd_CHASSIS_ALL(int16_t motor201, int16_t motor202, int16_t motor203, int16_t motor204)
 {
-	uint8_t data[8];
-
-	data[0] = (uint8_t)((uint16_t)motor201 >> 8);
-	data[1] = (uint8_t)motor201;
-	data[2] = (uint8_t)((uint16_t)motor202 >> 8);
-	data[3] = (uint8_t)motor202;
-	data[4] = (uint8_t)((uint16_t)motor203 >> 8);
-	data[5] = (uint8_t)motor203;
-	data[6] = (uint8_t)((uint16_t)motor204 >> 8);
-	data[7] = (uint8_t)motor204;
-	canx_send_data(&hfdcan1, CAN_CHASSIS_ALL_ID, data, 8U);
+	chassis_send_current_group(CAN_CHASSIS_ALL_ID, motor201, motor202, motor203, motor204);
 }
 
 void CAN_cmd_CHASSIS_STEER(int16_t motor205, int16_t motor206, int16_t motor207, int16_t motor208)
 {
-	uint8_t data[8];
-
-	data[0] = (uint8_t)((uint16_t)motor205 >> 8);
-	data[1] = (uint8_t)motor205;
-	data[2] = (uint8_t)((uint16_t)motor206 >> 8);
-	data[3] = (uint8_t)motor206;
-	data[4] = (uint8_t)((uint16_t)motor207 >> 8);
-	data[5] = (uint8_t)motor207;
-	data[6] = (uint8_t)((uint16_t)motor208 >> 8);
-	data[7] = (uint8_t)motor208;
-
-	canx_send_data(&hfdcan1, CAN_CHASSIS_STEER_ID, data, 8U);
+	chassis_send_current_group(CAN_CHASSIS_STEER_ID, motor205, motor206, motor207, motor208);
 }
 
  uint32_t g_can_fail_len = 0xFFFF; 

@@ -131,7 +131,7 @@ static void shoot_task_init_control(shoot_task_control_t *control)
                           SHOOT_FRIC2_RESPONSE_TIME_S,
                           SHOOT_FRIC2_OBSERVER_RATIO,
                           SHOOT_FRIC2_OUTPUT_RATE_LIMIT);
-    Motor_ENABLE(&hfdcan2, DM_STRUM_CAN_ID);
+    Motor_ENABLE(&hfdcan3, DM_STRUM_CAN_ID);
 }
 
 static void shoot_task_set_mode(shoot_task_control_t *control)
@@ -452,12 +452,12 @@ static void shoot_task_send_friction_current(int16_t fric1_current, int16_t fric
 static void shoot_task_send_strum_torque(float torque_nm)
 {
     torque_nm = shoot_task_clamp_float(torque_nm, DM2325_T_MIN, DM2325_T_MAX);
-    CAN_cmd_MIT(&hfdcan2, DM_STRUM_CAN_ID, 0.0f, 0.0f, 0.0f, 0.0f, torque_nm);
+    CAN_cmd_MIT(&hfdcan3, DM_STRUM_CAN_ID, 0.0f, 0.0f, 0.0f, 0.0f, torque_nm);
 }
 
 static void shoot_task_send_strum_mit(float pos, float vel, float kp, float kd, float torque_nm)
 {
-    CAN_cmd_MIT(&hfdcan2, DM_STRUM_CAN_ID, pos, vel, kp, kd, torque_nm);
+    CAN_cmd_MIT(&hfdcan3, DM_STRUM_CAN_ID, pos, vel, kp, kd, torque_nm);
 }
 
 static void shoot_task_motor_init(shoot_task_motor_t *motor,
