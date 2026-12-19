@@ -254,7 +254,6 @@ void chassis_rc_to_control_vector(float *vx_set, float *vy_set, chassis_move_t *
 	if (!(chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_LEFT_KEY )){ orientation_count[2] = 0; }
 	if (!(chassis_move_rc_to_vector->chassis_RC->key.v & CHASSIS_RIGHT_KEY)){ orientation_count[3] = 0; }
 
-	// 娑撯偓闂冭埖鎶ゅ▔銏犻挬濠婃垿鈧喎瀹抽幐鍥︽姢
 	first_order_filter_cali(&chassis_move_rc_to_vector->chassis_cmd_slow_set_vx, vx_set_channel);
 	first_order_filter_cali(&chassis_move_rc_to_vector->chassis_cmd_slow_set_vy, vy_set_channel);
 

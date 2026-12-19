@@ -79,6 +79,7 @@ extern "C" {
 #define SMALL_YAW_SPEED_PID_MAX_OUT       SMALL_YAW_6020_CURRENT_LIMIT_A
 #define SMALL_YAW_SPEED_PID_MAX_IOUT      0.2f
 #define SMALL_YAW_SPEED_FEEDBACK_ALPHA    0.05f
+#define SMALL_YAW_CURRENT_FILTER_ALPHA    0.15f  /* 小 yaw 电流命令一阶低通，控制周期 1 ms */
 #define SMALL_YAW_SPEED_ERROR_LIMIT_RAD_S 3.5f
 /* 惯量力矩前馈：I_ff = (J / Kt) * 目标角加速度；未知 J/Kt 时从 0 在线整定。 */
 #define SMALL_YAW_ACCEL_FF_GAIN           0.015f  /* 等效 J/Kt，单位 A/(rad/s^2) */
@@ -225,10 +226,10 @@ extern "C" {
 #define CHASSIS_STEER_HALF_LENGTH_M      0.20f              // 轮心纵向半距，参考工程 20 cm
 #define CHASSIS_STEER_HALF_WIDTH_M       0.175f             // 轮心横向半距，参考工程 17.5 cm
 #define CHASSIS_STEER_ECD_TO_RAD         0.000766990394f    // 6020 编码器计数转 rad
-#define CHASSIS_STEER_OFFSET_LF_RAD      1.95f              // 左前轮正前方向的安装零偏，待实车校准
-#define CHASSIS_STEER_OFFSET_LB_RAD     -1.80f              // 左后轮安装零偏，待实车校准
-#define CHASSIS_STEER_OFFSET_RB_RAD      0.90f              // 右后轮安装零偏，待实车校准
-#define CHASSIS_STEER_OFFSET_RF_RAD      3.30f              // 右前轮安装零偏，待实车校准
+#define CHASSIS_STEER_OFFSET_LF_RAD      -1.871f              // 左前轮正前方向的安装零偏，待实车校准
+#define CHASSIS_STEER_OFFSET_LB_RAD     -4.468f              // 左后轮安装零偏，待实车校准
+#define CHASSIS_STEER_OFFSET_RB_RAD     -3.933f              // 右后轮安装零偏，待实车校准
+#define CHASSIS_STEER_OFFSET_RF_RAD    -1.274f              // 右前轮安装零偏，待实车校准
 #define CHASSIS_STEER_ANGLE_KP         100.0f              // 6020 角度环输出 rpm/rad
 #define CHASSIS_STEER_ANGLE_KI           0.01f             // 6020 角度环积分
 #define CHASSIS_STEER_ANGLE_KD           0.0f              // 6020 角度环微分
@@ -323,7 +324,7 @@ extern "C" {
 #define CHASSIS_WHEEL_SPEED_FILTER_TAU    0.003f             // 底盘轮速低通时间常数，单位 s
 #define CHASSIS_WZ_OUTPUT_DEADBAND        0.05f              // 跟随模式 wz 输出死区，单位 rad/s
 #define CHASSIS_YAW_RATE_FEEDBACK_SIGN    1.0f              // 底盘 yaw 陀螺仪角速度反馈方向系数
-#define GIMBAL_YAW_FEEDBACK_SIGN          (-1.0f)           // 大 yaw 方向系数：顺时针负、逆时针正
+#define GIMBAL_YAW_FEEDBACK_SIGN          (1.0f)           // 大 yaw 方向系数：顺时针负、逆时针正
 #define CHASSIS_GIMBAL_YAW_FEEDBACK_SIGN  (-1.0f)          // 底盘跟随使用的大 yaw 相对角方向系数
 
 /* ========================= 底盘整车前馈与速度制动补偿 ========================= */

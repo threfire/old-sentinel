@@ -3,14 +3,6 @@
 #include "auto_aim.h"
 #include <string.h>
 
-/**
-  * @brief                  浜戝彴閫氶亾RX鍥炶皟锛堝鐞嗘帶鍒跺懡浠わ級
-  * @param[in] ch           閫氶亾瀵硅薄锛堟湭浣跨敤锛?
-  * @param[in] payload      鎺ユ敹鏁版嵁缂撳啿鍖?
-  * @param[in] len          鏁版嵁闀垮害锛堝瓧鑺傦級
-  * @param[in] user         鐢ㄦ埛涓婁笅鏂囷紙gimbal_channel_t鎸囬拡锛?
-  * @retval                 none
-  */
 static void on_rx(channel_t *ch, const uint8_t *payload, uint32_t len, void *user) {
     (void)ch;
     gimbal_channel_t *gc = (gimbal_channel_t *)user;
@@ -72,12 +64,6 @@ static void on_rx(channel_t *ch, const uint8_t *payload, uint32_t len, void *use
     }
 }
 
-/**
-  * @brief                  浜戝彴閫氶亾瀹氭椂鍥炶皟锛堝懆鏈熸€у彂甯冪姸鎬侊級
-  * @param[in] ch           閫氶亾瀵硅薄锛堟湭浣跨敤锛?
-  * @param[in] user         鐢ㄦ埛涓婁笅鏂囷紙gimbal_channel_t鎸囬拡锛?
-  * @retval                 none
-  */
 static void on_tick(channel_t *ch, void *user) {
     (void)ch;
     gimbal_channel_t *gc = (gimbal_channel_t *)user;
@@ -92,19 +78,6 @@ static void on_tick(channel_t *ch, void *user) {
     }
 }
 
-/**
-  * @brief                  鍒濆鍖栦簯鍙伴€氶亾锛堝吋瀹圭増鍙傛暟锛?
-  * @param[in] gc           浜戝彴閫氶亾瀹炰緥
-  * @param[in] bind         uproto浼犺緭缁戝畾涓婁笅鏂?
-  * @param[in] mgr          鎵€灞為€氶亾绠＄悊鍣?
-  * @param[in] ch_id        閫昏緫閫氶亾ID
-  * @param[in] src          鐘舵€佹簮鎿嶄綔鎺ュ彛
-  * @param[in] hooks        浜嬩欢鍥炶皟閽╁瓙
-  * @param[in] now_us       鏃堕棿鎴宠幏鍙栧嚱鏁?
-  * @param[in] time_user    鏃堕棿鍥炶皟鐨勭敤鎴蜂笂涓嬫枃
-  * @param[in] priority     浠茶浼樺厛绾?
-  * @retval                 none
-  */
 void gimbal_channel_init(gimbal_channel_t *gc,
                          ch_uproto_bind_t *bind,
                          channel_manager_t *mgr,
@@ -132,18 +105,6 @@ void gimbal_channel_init(gimbal_channel_t *gc,
     (void)chmgr_register(gc->mgr, &gc->ch);
 }
 
-/**
-  * @brief                  浣跨敤閰嶇疆缁撴瀯浣撳垵濮嬪寲浜戝彴閫氶亾
-  * @param[in] gc           浜戝彴閫氶亾瀹炰緥
-  * @param[in] bind         uproto浼犺緭缁戝畾涓婁笅鏂?
-  * @param[in] mgr          鎵€灞為€氶亾绠＄悊鍣?
-  * @param[in] cfg          閫氶亾閰嶇疆鍙傛暟
-  * @param[in] src          鐘舵€佹簮鎿嶄綔鎺ュ彛
-  * @param[in] hooks        浜嬩欢鍥炶皟閽╁瓙
-  * @param[in] now_us       鏃堕棿鎴宠幏鍙栧嚱鏁?
-  * @param[in] time_user    鏃堕棿鍥炶皟鐨勭敤鎴蜂笂涓嬫枃
-  * @retval                 none
-  */
 void gimbal_channel_init_ex(gimbal_channel_t *gc,
                             ch_uproto_bind_t *bind,
                             channel_manager_t *mgr,
@@ -159,12 +120,6 @@ void gimbal_channel_init_ex(gimbal_channel_t *gc,
     gimbal_channel_init(gc, bind, mgr, cfg->ch_id, &s, hooks, now_us, time_user, cfg->priority);
 }
 
-/**
-  * @brief                  绔嬪嵆鍙戝竷浜戝彴鐘舵€佸揩鐓?
-  * @param[in] gc           浜戝彴閫氶亾瀹炰緥
-  * @param[in] out          寰呭彂甯冪殑鐘舵€佹暟鎹紙NULL鏃朵娇鐢╯rc鑾峰彇锛?
-  * @retval                 true=鎴愬姛锛宖alse=澶辫触
-  */
 bool gimbal_channel_publish(gimbal_channel_t *gc, const gimbal_state_t *opt) {
     if(!gc)
         return false;
@@ -240,12 +195,6 @@ bool gimbal_channel_publish_referee(gimbal_channel_t *gc, const gimbal_referee_t
 
 static volatile gimbal_cmd_t g_latest = {0};
 
-/**
-  * @brief                    璁剧疆鏈€鏂扮殑浜戝彴鎺у埗鍛戒护锛堟潵鑷富鏈猴級
-  * @param[in] cmd            浜戝彴鎺у埗鍛戒护鎸囬拡
-  * @retval                   none
-  * @note                     绾跨▼瀹夊叏锛岄€傜敤浜嶤ortex-M鍗曞啓澶氳鍦烘櫙
-  */
 void gimbal_mailbox_set(const gimbal_cmd_t *cmd) {
     if(!cmd)
         return;
@@ -256,12 +205,6 @@ void gimbal_mailbox_set(const gimbal_cmd_t *cmd) {
     g_latest.version++;
 }
 
-/**
-  * @brief                    璇诲彇鏈€鏂扮殑浜戝彴鎺у埗鍛戒护
-  * @param[out] out           杈撳嚭鍛戒护缂撳啿鍖?
-  * @param[in,out] io_version 杈撳叆褰撳墠鐗堟湰鍙凤紝杈撳嚭鏂板懡浠ょ増鏈彿
-  * @retval                   true=鏈夋柊鍛戒护锛宖alse=鏃犳柊鍛戒护鎴栧弬鏁版棤鏁?
-  */
 bool gimbal_mailbox_get(gimbal_cmd_t *out, uint32_t *io_version) {
     if(!out || !io_version)
         return false;

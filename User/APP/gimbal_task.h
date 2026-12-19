@@ -96,6 +96,7 @@ typedef struct
     gimbal_pid_t angle_pid;           // 小 yaw 角度环 PID
     gimbal_pid_t speed_pid;           // 小 yaw 速度环 PID
     float current_cmd_a;               // 小 yaw 电流命令，单位 A
+    float current_filter_a;            // 小 yaw 一阶滤波后的电流命令，单位 A
     int16_t current_cmd_raw;           // 小 yaw 电流命令原始值
     uint8_t control_allowed;           // 小 yaw 控制许可
     uint8_t can_send_status;           // 小 yaw CAN 发送状态

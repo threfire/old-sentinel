@@ -1157,7 +1157,7 @@ __attribute__((used)) void gimbal_init(gimbal_control_t *control)
     control->gimbal_yaw_motor.inertia_kgm2 = YAW_INERTIA_KGM2;
     control->gimbal_pitch_motor.inertia_kgm2 = PITCH_INERTIA_KGM2;
 		
-//		Motor_MIT_MODE(&hfdcan1, DM_YAW_CAN_ID);
+//		Motor_MIT_MODE(&hfdcan2, DM_YAW_CAN_ID);
     gimbal_pid_init(&small_yaw_angle_pid,
                     SMALL_YAW_ANGLE_PID_KP,
                     SMALL_YAW_ANGLE_PID_KI,
@@ -1173,7 +1173,7 @@ __attribute__((used)) void gimbal_init(gimbal_control_t *control)
     control->small_yaw.accel_ff_gain = SMALL_YAW_ACCEL_FF_GAIN;
     control->small_yaw.ff_max_current_a = SMALL_YAW_FF_MAX_CURRENT_A;
     control->small_yaw.velocity_ff_gain = SMALL_YAW_VELOCITY_FF_GAIN;
-    Motor_ENABLE(&hfdcan1, DM_BIG_YAW_CAN_ID);
+    Motor_ENABLE(&hfdcan2, DM_BIG_YAW_CAN_ID);
 
     gimbal_total_pid_clear(control);
     gimbal_feedback_update(control);
@@ -1708,9 +1708,9 @@ __attribute__((used)) void gimbal_send_cmd(gimbal_control_t *control)
     dji_gimbal_data[2] = (uint8_t)((uint16_t)pitch_6020_cmd >> 8);
     dji_gimbal_data[3] = (uint8_t)pitch_6020_cmd;
 		
-    canx_send_data(&hfdcan2, CAN_SMALL_YAW_CURRENT_CMD_ID, dji_gimbal_data, 8U);
+    canx_send_data(&hfdcan3, CAN_SMALL_YAW_CURRENT_CMD_ID, dji_gimbal_data, 8U);
     yaw_cmd_torque = gimbal_output_to_mit_torque(GIMBAL_YAW_FEEDBACK_SIGN * yaw_can_set_current);
-    CAN_cmd_MIT(&hfdcan1, DM_BIG_YAW_CAN_ID, 0.0f, 0.0f, 0.0f, 0.0f, yaw_cmd_torque);
+    CAN_cmd_MIT(&hfdcan2, DM_BIG_YAW_CAN_ID, 0.0f, 0.0f, 0.0f, 0.0f, yaw_cmd_torque);
 }
 
 static void small_yaw_feedback_update(void)
@@ -1946,6 +1946,7 @@ static void small_yaw_control_update(void)
     gimbal_small_yaw_t *small = &gimbal_control.small_yaw;
     const float control_dt = (float)GIMBAL_CONTROL_TIME * 0.001f;
     const float speed_feedback_alpha = gimbal_mit_clamp(SMALL_YAW_SPEED_FEEDBACK_ALPHA, 0.0f, 1.0f);
+    const float current_filter_alpha = gimbal_mit_clamp(SMALL_YAW_CURRENT_FILTER_ALPHA, 0.0f, 1.0f);
     float angle_error;
     float speed_set;
     float speed_feedback;
@@ -1965,6 +1966,7 @@ static void small_yaw_control_update(void)
         gimbal_pid_clear(&small_yaw_speed_pid);
         small_yaw_speed_feedback_rad_s = 0.0f;
         small_yaw_speed_pid.out = 0.0f;
+        small->current_filter_a = 0.0f;
         small_yaw_current_cmd_a = 0.0f;
         small->ref_vel_rad_s = 0.0f;
         small->ref_accel_rad_s2 = 0.0f;
@@ -2087,7 +2089,8 @@ static void small_yaw_control_update(void)
                               small_yaw_speed_pid.max_out);
     small_yaw_speed_pid.Dout = 0.0f;
     small_yaw_speed_pid.out = output;
-    small_yaw_current_cmd_a = output;
+    small->current_filter_a += current_filter_alpha * (output - small->current_filter_a);
+    small_yaw_current_cmd_a = small->current_filter_a;
 }
 
 static void pitch_6020_control_update(void)
